@@ -40,9 +40,10 @@ export default function Simulator() {
     if (!text.trim()) return;
     setError("");
     try {
-      await api.post("/simulator", { text });
-      setText("");
-      setWaiting(true);
+      const res = await api.post("/simulator", { text });
+setText("");
+// Only show "AI is typing" if the AI is in charge of this chat
+if (res.data.conversation?.mode === "ai") setWaiting(true);
     } catch (err) {
       setError(errorMessage(err));
     }
